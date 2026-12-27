@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fleet Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>FLEET FLOW</h2>
+    <p>MANAGEMENT SYSTEM</p>
+
+    <a href="#" onclick="showPage('dashboard')">Dashboard</a>
+    <a href="#" onclick="showPage('vehicles')">Vehicle Management</a>
+    <a href="#" onclick="showPage('drivers')">Driver Management</a>
+    <a href="#" onclick="showPage('maintenance')">Maintenance Schedule</a>
+    <a href="#" onclick="showPage('fuel')">Fuel Management</a>
+    <a href="#" onclick="showPage('assignments')">Vehicle Assignment</a>
+    <a href="#" onclick="showPage('reports')">Reports</a>
+</div>
+
+<div class="main">
+    <header>
+        <h2>Fleet Management System</h2>
+        <span>Administrator</span>
+    </header>
+
+    <section id="dashboard" class="page">
+        <h1>Dashboard Overview</h1>
+        <p>Welcome to Fleet Management System</p>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Total Vehicles</h3>
+                <h1 id="totalVehicles">0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Total Drivers</h3>
+                <h1 id="totalDrivers">0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Maintenance</h3>
+                <h1 id="totalMaintenance">0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Fuel Records</h3>
+                <h1 id="totalFuel">0</h1>
+            </div>
+        </div>
+    </section>
+
+    <section id="vehicles" class="page">
+        <h1>Vehicle Management</h1>
+
+        <input type="text" id="vehicleName" placeholder="Vehicle Make">
+        <input type="text" id="vehicleModel" placeholder="Vehicle Model">
+        <input type="text" id="vehicleNumber" placeholder="Registration Number">
+        <input type="number" id="vehicleYear" placeholder="Year">
+
+        <button onclick="addVehicle()">Add Vehicle</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Make</th>
+                    <th>Model</th>
+                    <th>Registration</th>
+                    <th>Year</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="vehicleTable"></tbody>
+        </table>
+    </section>
+
+    <section id="drivers" class="page">
+        <h1>Driver Management</h1>
+
+        <input type="text" id="driverName" placeholder="Driver Name">
+        <input type="text" id="driverPhone" placeholder="Phone Number">
+        <input type="text" id="driverLicense" placeholder="License Number">
+
+        <button onclick="addDriver()">Add Driver</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>License</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="driverTable"></tbody>
+        </table>
+    </section>
+
+    <section id="maintenance" class="page">
+        <h1>Maintenance Schedule</h1>
+
+        <input type="text" id="serviceVehicle" placeholder="Vehicle Number">
+        <input type="text" id="serviceType" placeholder="Service Type">
+        <input type="date" id="serviceDate">
+
+        <button onclick="addMaintenance()">Add Service</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Vehicle</th>
+                    <th>Service</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="maintenanceTable"></tbody>
+        </table>
+    </section>
+
+    <section id="fuel" class="page">
+        <h1>Fuel Management</h1>
+
+        <input type="text" id="fuelVehicle" placeholder="Vehicle Number">
+        <input type="number" id="fuelLitres" placeholder="Fuel Litres">
+        <input type="number" id="fuelCost" placeholder="Fuel Cost">
+
+        <button onclick="addFuel()">Add Fuel Record</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Vehicle</th>
+                    <th>Litres</th>
+                    <th>Cost</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="fuelTable"></tbody>
+        </table>
+    </section>
+
+    <section id="assignments" class="page">
+        <h1>Vehicle Assignment</h1>
+
+        <input type="text" id="assignDriver" placeholder="Driver Name">
+        <input type="text" id="assignVehicle" placeholder="Vehicle Number">
+        <input type="date" id="assignDate">
+
+        <button onclick="addAssignment()">Assign Vehicle</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Driver</th>
+                    <th>Vehicle</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="assignmentTable"></tbody>
+        </table>
+    </section>
+
+    <section id="reports" class="page">
+        <h1>Fleet Reports</h1>
+        <p>Total Vehicles: <span id="reportVehicles">0</span></p>
+        <p>Total Drivers: <span id="reportDrivers">0</span></p>
+        <button onclick="window.print()">Print Report</button>
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
